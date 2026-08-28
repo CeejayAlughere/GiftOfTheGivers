@@ -1,154 +1,70 @@
 ﻿@{
-    ViewData["Title"] = "Home";
+ViewData["Title"] = "Home";
 }
 
 <!-- Hero Section -->
+
 <section class="hero-section">
-    <div class="container">
-        <div class="row align-items-center">
 
-            <div class="col-lg-7">
+<div class="container">
 
-                <span class="hero-badge">
-                    HUMANITARIAN RELIEF & RESPONSE
-                </span>
+    <div class="row align-items-center">
 
-                <h1 class="display-3 fw-bold mt-3">
-                    Helping Communities
-                    <span>When They Need It Most</span>
-                </h1>
+        <div class="col-lg-7">
 
-                <p class="lead mt-4">
-                    Gift of the Givers Foundation provides humanitarian
-                    assistance to communities affected by disasters,
-                    emergencies and crises.
-                </p>
-
-                <div class="mt-4">
-
-                    <a asp-controller="Donor" asp-action="Register" class="btn btn-danger btn-lg me-2">
-                        Donate Now
-                    </a>
-
-                    <a asp-controller="Volunteer" asp-action="Index" class="btn btn-outline-dark btn-lg">
-                        Become a Volunteer
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="col-lg-5 mt-5 mt-lg-0">
-
-                <div class="relief-card">
-
-                    <h3>Our Mission</h3>
-
-                    <p>
-                        To provide effective and efficient humanitarian
-                        assistance to people affected by disasters and
-                        emergencies.
-                    </p>
-
-                    <div class="mission-stat">
-                        <strong>24/7</strong>
-                        <span>Emergency Response</span>
-                    </div>
-
-                    <div class="mission-stat">
-                        <strong>South Africa</strong>
-                        <span>Our Community</span>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- Services Section -->
-<section class="py-5">
-
-    <div class="container">
-
-        <div class="text-center mb-5">
-
-            <span class="section-label">
-                WHAT WE DO
+            <span class="hero-badge">
+                HUMANITARIAN RELIEF & RESPONSE
             </span>
 
-            <h2 class="fw-bold mt-2">
-                Supporting Communities in Crisis
-            </h2>
+            <h1 class="display-3 fw-bold mt-3">
+                Helping Communities
+                <span>When They Need It Most</span>
+            </h1>
 
-            <p class="text-muted">
-                Our platform helps coordinate humanitarian relief
-                efforts and connect people who want to make a difference.
+            <p class="lead mt-4">
+                Gift of the Givers Foundation provides humanitarian
+                assistance to communities affected by disasters,
+                emergencies and crises.
             </p>
+
+            <div class="mt-4">
+
+                <a asp-controller="Donor"
+                   asp-action="Register"
+                   class="btn btn-danger btn-lg me-2">
+                    Donate Now
+                </a>
+
+                <a asp-controller="Volunteer"
+                   asp-action="Index"
+                   class="btn btn-outline-dark btn-lg">
+                    Become a Volunteer
+                </a>
+
+            </div>
 
         </div>
 
+        <div class="col-lg-5 mt-5 mt-lg-0">
 
-        <div class="row g-4">
+            <div class="relief-card">
 
-            <div class="col-md-4">
+                <h3>Our Mission</h3>
 
-                <div class="feature-card">
+                <p>
+                    To provide effective and efficient humanitarian
+                    assistance to people affected by disasters and
+                    emergencies.
+                </p>
 
-                    <div class="feature-icon">
-                        +
-                    </div>
-
-                    <h4>Emergency Relief</h4>
-
-                    <p>
-                        Coordinate assistance and resources for
-                        communities affected by disasters and emergencies.
-                    </p>
-
+                <div class="mission-stat">
+                    <strong>24/7</strong>
+                    <span>Emergency Response</span>
                 </div>
 
-            </div>
-
-
-            <div class="col-md-4">
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        ♥
-                    </div>
-
-                    <h4>Volunteer</h4>
-
-                    <p>
-                        Register your skills and availability to support
-                        humanitarian relief operations.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        R
-                    </div>
-
-                    <h4>Donate</h4>
-
-                    <p>
-                        Support relief projects through one-time or
-                        recurring donations.
-                    </p>
-
+                <div class="mission-stat">
+                    <strong>South Africa</strong>
+                    <span>Our Community</span>
                 </div>
 
             </div>
@@ -157,38 +73,108 @@
 
     </div>
 
+</div>
+
 </section>
 
+<!-- Services Section -->
 
-<!-- Latest Updates -->
-<section class="updates-section py-5">
+<section class="py-5">
 
-    <div class="container">
 
-        <div class="row align-items-center">
+<div class="container">
 
-            <div class="col-md-8">
+    <div class="text-center mb-5">
 
-                <span class="section-label">
-                    RELIEF OPERATIONS
-                </span>
+        <span class="section-label">
+            WHAT WE DO
+        </span>
 
-                <h2 class="fw-bold mt-2">
-                    Making a Difference Together
-                </h2>
+        <h2 class="fw-bold mt-2">
+            Supporting Communities in Crisis
+        </h2>
 
-                <p class="text-muted">
-                    Our future platform will provide employees with tools
-                    to publish updates about ongoing relief projects and
-                    help coordinate volunteers and resources.
+        <p class="text-muted">
+            Our platform helps coordinate humanitarian relief
+            efforts and connect people who want to make a difference.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- Emergency Relief -->
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    +
+                </div>
+
+                <h4>Emergency Relief</h4>
+
+                <p>
+                    Coordinate assistance and resources for
+                    communities affected by disasters and emergencies.
                 </p>
 
             </div>
 
-            <div class="col-md-4 text-md-end">
+        </div>
 
-                <a href="#" class="btn btn-danger">
-                    View Relief Updates
+
+        <!-- Volunteer -->
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ♥
+                </div>
+
+                <h4>Volunteer</h4>
+
+                <p>
+                    Register your skills and availability to support
+                    humanitarian relief operations.
+                </p>
+
+                <a asp-controller="Volunteer"
+                   asp-action="Index"
+                   class="btn btn-outline-danger mt-2">
+                    Become a Volunteer
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Donate -->
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    R
+                </div>
+
+                <h4>Donate</h4>
+
+                <p>
+                    Support relief projects through one-time or
+                    recurring donations.
+                </p>
+
+                <a asp-controller="Donor"
+                   asp-action="Register"
+                   class="btn btn-danger mt-2">
+                    Donate Now
                 </a>
 
             </div>
@@ -196,5 +182,50 @@
         </div>
 
     </div>
+
+</div>
+
+</section>
+
+<!-- Latest Updates -->
+
+<section class="updates-section py-5">
+
+
+<div class="container">
+
+    <div class="row align-items-center">
+
+        <div class="col-md-8">
+
+            <span class="section-label">
+                RELIEF OPERATIONS
+            </span>
+
+            <h2 class="fw-bold mt-2">
+                Making a Difference Together
+            </h2>
+
+            <p class="text-muted">
+                Our future platform will provide employees with tools
+                to publish updates about ongoing relief projects and
+                help coordinate volunteers and resources.
+            </p>
+
+        </div>
+
+        <div class="col-md-4 text-md-end">
+
+            <a asp-controller="Donor"
+               asp-action="Register"
+               class="btn btn-danger">
+                Support Our Work
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
 
 </section>

@@ -1,233 +1,255 @@
 @model GiftOfTheGivers.Models.Donation
 
 @{
-    ViewData["Title"] = "Donate";
+ViewData["Title"] = "Donate";
 }
 
 <div class="container py-5">
 
-    <div class="row justify-content-center">
+<div class="row justify-content-center">
 
-        <div class="col-lg-8">
+    <div class="col-lg-8">
 
-            <div class="text-center mb-5">
+        <div class="text-center mb-5">
 
-                <h1 class="fw-bold">
-                    Support Our Relief Efforts
-                </h1>
+            <h1 class="fw-bold">
+                Support Our Relief Efforts
+            </h1>
 
-                <p class="text-muted">
-                    Your contribution helps provide emergency
-                    assistance to communities affected by disasters.
-                </p>
+            <p class="text-muted">
+                Your contribution helps provide emergency
+                assistance to communities affected by disasters.
+            </p>
 
-            </div>
+        </div>
 
+        <div class="card shadow-sm border-0">
 
-            <div class="card shadow-sm border-0">
+            <div class="card-body p-4 p-md-5">
 
-                <div class="card-body p-4 p-md-5">
+                <form asp-controller="Donation"
+                      asp-action="Index"
+                      method="post">
 
-                    <form asp-action="Index" method="post">
+                    @Html.AntiForgeryToken()
 
-                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3">
-                        </div>
+                    <div asp-validation-summary="All"
+                         class="text-danger mb-3">
+                    </div>
 
+                    <!-- Donation Amount -->
+                    <div class="mb-4">
 
-                        <!-- Donation Amount -->
+                        <label asp-for="Amount"
+                               class="form-label fw-semibold">
+                            Donation Amount
+                        </label>
 
+                        <input asp-for="Amount"
+                               class="form-control form-control-lg"
+                               type="number"
+                               min="1"
+                               step="0.01"
+                               placeholder="Enter amount" />
+
+                        <span asp-validation-for="Amount"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <!-- Currency -->
+                    <div class="mb-4">
+
+                        <label asp-for="Currency"
+                               class="form-label fw-semibold">
+                            Currency
+                        </label>
+
+                        <select asp-for="Currency"
+                                class="form-select form-select-lg">
+
+                            <option value="ZAR">
+                                ZAR - South African Rand
+                            </option>
+
+                            <option value="USD">
+                                USD - US Dollar
+                            </option>
+
+                            <option value="EUR">
+                                EUR - Euro
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Donation Type -->
+                    <div class="mb-4">
+
+                        <label asp-for="DonationType"
+                               class="form-label fw-semibold">
+                            Donation Type
+                        </label>
+
+                        <select asp-for="DonationType"
+                                class="form-select form-select-lg">
+
+                            <option value="One-time">
+                                One-time donation
+                            </option>
+
+                            <option value="Recurring">
+                                Recurring donation
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Donor Name -->
+                    <div class="mb-4">
+
+                        <label asp-for="DonorName"
+                               class="form-label fw-semibold">
+                            Your Name
+                        </label>
+
+                        <input asp-for="DonorName"
+                               class="form-control form-control-lg"
+                               placeholder="Enter your name" />
+
+                    </div>
+
+                    <!-- Donor Email -->
+                    <div class="mb-4">
+
+                        <label asp-for="DonorEmail"
+                               class="form-label fw-semibold">
+                            Email Address
+                        </label>
+
+                        <input asp-for="DonorEmail"
+                               class="form-control form-control-lg"
+                               type="email"
+                               placeholder="Enter your email" />
+
+                    </div>
+
+                    <!-- Payment Information -->
+                    <div class="border-top pt-4 mt-4">
+
+                        <h4 class="fw-bold mb-3">
+                            Payment Information
+                        </h4>
+
+                        <p class="text-muted small">
+                            This is a prototype payment form.
+                            No real payment will be processed.
+                        </p>
+
+                        <!-- Cardholder Name -->
                         <div class="mb-4">
 
-                            <label asp-for="Amount" class="form-label fw-semibold">
-                                Donation Amount
+                            <label asp-for="CardholderName"
+                                   class="form-label fw-semibold">
+                                Cardholder Name
                             </label>
 
-                            <input asp-for="Amount" class="form-control form-control-lg" type="number" min="1"
-                                   step="0.01" placeholder="Enter amount" />
+                            <input asp-for="CardholderName"
+                                   class="form-control form-control-lg"
+                                   autocomplete="cc-name"
+                                   placeholder="Name on card" />
 
-                            <span asp-validation-for="Amount" class="text-danger">
+                            <span asp-validation-for="CardholderName"
+                                  class="text-danger">
                             </span>
 
                         </div>
 
-
-                        <!-- Currency -->
-
+                        <!-- Card Number -->
                         <div class="mb-4">
 
-                            <label asp-for="Currency" class="form-label fw-semibold">
-                                Currency
+                            <label asp-for="CardNumber"
+                                   class="form-label fw-semibold">
+                                Card Number
                             </label>
 
-                            <select asp-for="Currency" class="form-select form-select-lg">
+                            <input asp-for="CardNumber"
+                                   class="form-control form-control-lg"
+                                   type="text"
+                                   inputmode="numeric"
+                                   autocomplete="cc-number"
+                                   maxlength="19"
+                                   placeholder="1234 5678 9012 3456" />
 
-                                <option value="ZAR">
-                                    ZAR - South African Rand
-                                </option>
-
-                                <option value="USD">
-                                    USD - US Dollar
-                                </option>
-
-                                <option value="EUR">
-                                    EUR - Euro
-                                </option>
-
-                            </select>
+                            <span asp-validation-for="CardNumber"
+                                  class="text-danger">
+                            </span>
 
                         </div>
 
+                        <div class="row">
 
-                        <!-- Donation Type -->
+                            <!-- Expiry Date -->
+                            <div class="col-md-6 mb-4">
 
-                        <div class="mb-4">
-
-                            <label asp-for="DonationType" class="form-label fw-semibold">
-                                Donation Type
-                            </label>
-
-                            <select asp-for="DonationType" class="form-select form-select-lg">
-
-                                <option value="One-time">
-                                    One-time donation
-                                </option>
-
-                                <option value="Recurring">
-                                    Recurring donation
-                                </option>
-
-                            </select>
-
-                        </div>
-
-
-                        <!-- Donor Name -->
-
-                        <div class="mb-4">
-
-                            <label asp-for="DonorName" class="form-label fw-semibold">
-                                Your Name
-                            </label>
-
-                            <input asp-for="DonorName" class="form-control form-control-lg"
-                                   placeholder="Enter your name" />
-
-                        </div>
-
-
-                        <!-- Donor Email -->
-
-                        <div class="mb-4">
-
-                            <label asp-for="DonorEmail" class="form-label fw-semibold">
-                                Email Address
-                            </label>
-
-                            <input asp-for="DonorEmail" class="form-control form-control-lg" type="email"
-                                   placeholder="Enter your email" />
-
-                        </div>
-
-
-                        <!-- Payment Information -->
-
-                        <div class="border-top pt-4 mt-4">
-
-                            <h4 class="fw-bold mb-3">
-                                Payment Information
-                            </h4>
-
-                            <p class="text-muted small">
-                                This is a prototype payment form. No real payment will be processed.
-                            </p>
-
-                            <!-- Cardholder Name -->
-
-                            <div class="mb-4">
-
-                                <label asp-for="CardholderName" class="form-label fw-semibold">
-                                    Cardholder Name
+                                <label asp-for="ExpiryDate"
+                                       class="form-label fw-semibold">
+                                    Expiry Date
                                 </label>
 
-                                <input asp-for="CardholderName" class="form-control form-control-lg"
-                                       placeholder="Name on card" />
+                                <input asp-for="ExpiryDate"
+                                       class="form-control form-control-lg"
+                                       type="text"
+                                       autocomplete="cc-exp"
+                                       maxlength="5"
+                                       placeholder="MM/YY" />
 
-                                <span asp-validation-for="CardholderName" class="text-danger">
+                                <span asp-validation-for="ExpiryDate"
+                                      class="text-danger">
                                 </span>
 
                             </div>
 
+                            <!-- CVV -->
+                            <div class="col-md-6 mb-4">
 
-                            <!-- Card Number -->
-
-                            <div class="mb-4">
-
-                                <label asp-for="CardNumber" class="form-label fw-semibold">
-                                    Card Number
+                                <label asp-for="CVV"
+                                       class="form-label fw-semibold">
+                                    CVV
                                 </label>
 
-                                <input asp-for="CardNumber" class="form-control form-control-lg" type="text"
-                                       inputmode="numeric" autocomplete="cc-number" maxlength="19"
-                                       placeholder="1234 5678 9012 3456" />
+                                <input asp-for="CVV"
+                                       class="form-control form-control-lg"
+                                       type="password"
+                                       inputmode="numeric"
+                                       autocomplete="cc-csc"
+                                       maxlength="4"
+                                       placeholder="123" />
 
-                                <span asp-validation-for="CardNumber" class="text-danger">
+                                <span asp-validation-for="CVV"
+                                      class="text-danger">
                                 </span>
 
                             </div>
 
-
-                            <div class="row">
-
-                                <!-- Expiry Date -->
-
-                                <div class="col-md-6 mb-4">
-
-                                    <label asp-for="ExpiryDate" class="form-label fw-semibold">
-                                        Expiry Date
-                                    </label>
-
-                                    <input asp-for="ExpiryDate" class="form-control form-control-lg" type="text"
-                                           autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" />
-
-                                    <span asp-validation-for="ExpiryDate" class="text-danger">
-                                    </span>
-
-                                </div>
-
-
-                                <!-- CVV -->
-
-                                <div class="col-md-6 mb-4">
-
-                                    <label asp-for="CVV" class="form-label fw-semibold">
-                                        CVV
-                                    </label>
-
-                                    <input asp-for="CVV" class="form-control form-control-lg" type="password"
-                                           inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123" />
-
-                                    <span asp-validation-for="CVV" class="text-danger">
-                                    </span>
-
-                                </div>
-
-                            </div>
-
                         </div>
 
-                        <!-- Submit -->
+                    </div>
 
-                        <div class="d-grid">
+                    <!-- Submit -->
+                    <div class="d-grid">
 
-                            <button type="submit" class="btn btn-danger btn-lg">
-                                Continue with Donation
-                            </button>
+                        <button type="submit"
+                                class="btn btn-danger btn-lg">
+                            Continue with Donation
+                        </button>
 
-                        </div>
+                    </div>
 
-                    </form>
-
-                </div>
+                </form>
 
             </div>
 
@@ -237,6 +259,11 @@
 
 </div>
 
+
+</div>
+
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+
+<partial name="_ValidationScriptsPartial" />
+
 }

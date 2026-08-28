@@ -1,93 +1,91 @@
 @{
-    ViewData["Title"] = "Donor Dashboard";
+ViewData["Title"] = "Donor Dashboard";
 }
 
 <section class="py-5">
 
-    <div class="container">
+<div class="container">
 
-        <div class="mb-5">
+    <div class="mb-5">
 
-            <span class="section-label">
-                DONOR PORTAL
-            </span>
+        <span class="section-label">
+            DONOR PORTAL
+        </span>
 
-            <h1 class="fw-bold mt-2">
-                Donor Dashboard
-            </h1>
+        <h1 class="fw-bold mt-2">
+            Donor Dashboard
+        </h1>
 
-            <p class="text-muted">
-                Welcome to your donor dashboard. From here you can
-                make donations and view your previous contributions.
-            </p>
+        <p class="text-muted">
+            Welcome to your donor dashboard. From here you can
+            make donations and view your previous contributions.
+        </p>
 
-        </div>
+    </div>
 
 
-        <div class="row g-4">
+    <div class="row g-4">
 
-            <!-- Make Donation -->
+        <!-- Make Donation -->
 
-            <div class="col-md-6">
+        <div class="col-md-6">
 
-                <div class="card shadow-sm border-0 h-100">
+            <div class="card shadow-sm border-0 h-100">
 
-                    <div class="card-body p-4">
+                <div class="card-body p-4">
 
-                        <div class="feature-icon mb-3">
-                            R
-                        </div>
-
-                        <h3 class="fw-bold">
-                            Make a Donation
-                        </h3>
-
-                        <p class="text-muted">
-                            Support humanitarian relief operations by
-                            making a one-time or recurring donation.
-                        </p>
-
-                        <a asp-controller="Donation"
-                           asp-action="Index"
-                           class="btn btn-danger">
-                            Make a Donation
-                        </a>
-
+                    <div class="feature-icon mb-3">
+                        R
                     </div>
+
+                    <h3 class="fw-bold">
+                        Make a Donation
+                    </h3>
+
+                    <p class="text-muted">
+                        Support humanitarian relief operations by
+                        making a one-time or recurring donation.
+                    </p>
+
+                    <a asp-controller="Donation"
+                       asp-action="Index"
+                       class="btn btn-danger">
+                        Make a Donation
+                    </a>
 
                 </div>
 
             </div>
 
+        </div>
 
-            <!-- Donation History -->
 
-            <div class="col-md-6">
+        <!-- Donation History -->
 
-                <div class="card shadow-sm border-0 h-100">
+        <div class="col-md-6">
 
-                    <div class="card-body p-4">
+            <div class="card shadow-sm border-0 h-100">
 
-                        <div class="feature-icon mb-3">
-                            ✓
-                        </div>
+                <div class="card-body p-4">
 
-                        <h3 class="fw-bold">
-                            Donation History
-                        </h3>
-
-                        <p class="text-muted">
-                            View your previous donations and
-                            contribution details.
-                        </p>
-
-                        <a asp-controller="Donation"
-                           asp-action="History"
-                           class="btn btn-outline-danger">
-                            View Donation History
-                        </a>
-
+                    <div class="feature-icon mb-3">
+                        ✓
                     </div>
+
+                    <h3 class="fw-bold">
+                        Donation History
+                    </h3>
+
+                    <p class="text-muted">
+                        View all your previous donations, contribution
+                        details and download your donation certificates.
+                    </p>
+
+                    <a asp-controller="Donation"
+                       asp-action="History"
+                       class="btn btn-outline-danger">
+                        View Donation History
+                    </a>
 
                 </div>
 
@@ -96,5 +94,7 @@
         </div>
 
     </div>
+
+</div>
 
 </section>

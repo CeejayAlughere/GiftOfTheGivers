@@ -428,3 +428,4 @@
 /Users/ceejayalughere/Documents/C# Development/GiftOfTheGivers/bin/Debug/net10.0/runtimes/win-x64/native/qpdf.dll
 /Users/ceejayalughere/Documents/C# Development/GiftOfTheGivers/bin/Debug/net10.0/runtimes/win-x86/native/QuestPdfSkia.dll
 /Users/ceejayalughere/Documents/C# Development/GiftOfTheGivers/bin/Debug/net10.0/runtimes/win-x86/native/qpdf.dll
+/Users/ceejayalughere/Documents/C# Development/GiftOfTheGivers/obj/Debug/net10.0/GiftOfTheGivers.sourcelink.json

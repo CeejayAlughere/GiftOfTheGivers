@@ -56,6 +56,10 @@ namespace GiftOfTheGivers.Migrations
                     b.Property<string>("DonorName")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("DonorUserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("ExpiryDate")
                         .IsRequired()
                         .HasColumnType("TEXT");

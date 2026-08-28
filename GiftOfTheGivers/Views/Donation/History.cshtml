@@ -1,0 +1,133 @@
+@model IEnumerable<GiftOfTheGivers.Models.Donation>
+
+@{
+    ViewData["Title"] = "Donation History";
+}
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="mb-5">
+
+            <span class="section-label">
+                DONOR PORTAL
+            </span>
+
+            <h1 class="fw-bold mt-2">
+                Donation History
+            </h1>
+
+            <p class="text-muted">
+                View all of your previous donations and download
+                your donation certificates.
+            </p>
+
+        </div>
+
+
+        @if (!Model.Any())
+        {
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center p-5">
+
+                    <h3 class="fw-bold">
+                        No Donations Yet
+                    </h3>
+
+                    <p class="text-muted">
+                        You have not made any donations yet.
+                    </p>
+
+                    <a asp-controller="Donation" asp-action="Index" class="btn btn-danger">
+                        Make a Donation
+                    </a>
+
+                </div>
+
+            </div>
+        }
+        else
+        {
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-0">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover mb-0">
+
+                            <thead class="table-light">
+
+                                <tr>
+                                    <th>Donation</th>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th class="text-end">Certificate</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                @foreach (var donation in Model)
+                                {
+                                    <tr>
+
+                                        <td>
+                                            <strong>
+                                                #@donation.Id
+                                            </strong>
+                                        </td>
+
+                                        <td>
+                                            <strong>
+                                                @donation.Currency @donation.Amount.ToString("N2")
+                                            </strong>
+                                        </td>
+
+                                        <td>
+                                            @donation.DonationType
+                                        </td>
+
+                                        <td>
+                                            @donation.DonationDate.ToLocalTime().ToString("dd MMM yyyy")
+                                        </td>
+
+                                        <td class="text-end">
+
+                                            <a asp-controller="Donation" asp-action="TaxCertificate" asp-route-id="@donation.Id"
+                                               class="btn btn-outline-danger btn-sm">
+                                                Download Certificate
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+
+        <div class="mt-4">
+
+            <a asp-controller="Donor" asp-action="Dashboard" class="btn btn-outline-danger">
+                Back to Dashboard </a>
+
+
+            </div>
+
+        </div>
+
+    </section>
