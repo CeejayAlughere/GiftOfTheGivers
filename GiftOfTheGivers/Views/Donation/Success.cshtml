@@ -1,0 +1,133 @@
+@model GiftOfTheGivers.Models.Donation
+
+@{
+    ViewData["Title"] = "Donation Successful";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-5 text-center">
+
+                    <div class="mb-4">
+                        <div class="display-1 text-success">
+                            ✓
+                        </div>
+                    </div>
+
+                    <h1 class="fw-bold mb-3">
+                        Thank You for Your Donation
+                    </h1>
+
+                    <p class="lead text-muted">
+                        Your donation has been successfully recorded.
+                        Your contribution will help support humanitarian
+                        relief efforts.
+                    </p>
+
+                    <hr class="my-4" />
+
+                    <div class="text-start">
+
+                        <h4 class="fw-bold mb-3">
+                            Donation Details
+                        </h4>
+
+                        <div class="row mb-2">
+                            <div class="col-sm-6 fw-semibold">
+                                Donation Reference
+                            </div>
+
+                            <div class="col-sm-6">
+                                #@Model.Id
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-sm-6 fw-semibold">
+                                Amount
+                            </div>
+
+                            <div class="col-sm-6">
+                                @Model.Currency @Model.Amount.ToString("N2")
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-sm-6 fw-semibold">
+                                Donation Type
+                            </div>
+
+                            <div class="col-sm-6">
+                                @Model.DonationType
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-sm-6 fw-semibold">
+                                Donor
+                            </div>
+
+                            <div class="col-sm-6">
+                                @Model.DonorName
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-sm-6 fw-semibold">
+                                Date
+                            </div>
+
+                            <div class="col-sm-6">
+                                @Model.DonationDate.ToLocalTime().ToString("dd MMMM yyyy")
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="alert alert-info text-start">
+
+                        <strong>Prototype Payment</strong>
+
+                        <p class="mb-0 mt-2">
+                            This prototype records the donation for
+                            demonstration purposes. No real payment
+                            has been processed.
+                        </p>
+
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-2 mt-4 flex-wrap">
+
+                        <a asp-controller="Donation" asp-action="TaxCertificate" asp-route-id="@Model.Id"
+                           class="btn btn-success">
+                            Download Tax Certificate
+                        </a>
+
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+                            Return Home
+                        </a>
+
+                        <a asp-controller="Donation" asp-action="Index" class="btn btn-danger">
+                            Make Another Donation
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

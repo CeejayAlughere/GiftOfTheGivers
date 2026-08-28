@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Donor Account Created";
+}
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-7">
+
+                <div class="card shadow-sm border-0 text-center">
+
+                    <div class="card-body p-5">
+
+                        <div class="display-1 text-success mb-4">
+                            ✓
+                        </div>
+
+                        <h1 class="fw-bold mb-3">
+                            Donor Account Created Successfully!
+                        </h1>
+
+                        <p class="lead text-muted">
+                            Welcome, @TempData["DonorName"].
+                        </p>
+
+                        <p class="text-muted mb-4">
+                            Your donor account has been successfully created.
+                            You can now log in to access your Donor Dashboard,
+                            make donations and view your donation history.
+                        </p>
+
+                        <a asp-area="Identity"
+                           asp-page="/Account/Login"
+                           class="btn btn-danger btn-lg">
+                            Login to Donor Dashboard
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

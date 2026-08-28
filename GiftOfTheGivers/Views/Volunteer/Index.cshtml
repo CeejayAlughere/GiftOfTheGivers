@@ -1,0 +1,157 @@
+@model GiftOfTheGivers.Models.Volunteer
+
+@{
+ViewData["Title"] = "Volunteer";
+}
+
+<section class="py-5">
+
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="text-center mb-5">
+
+                <span class="section-label">
+                    JOIN OUR RESPONSE TEAM
+                </span>
+
+                <h1 class="fw-bold mt-2">
+                    Become a Volunteer
+                </h1>
+
+                <p class="text-muted">
+                    Share your skills and availability to help
+                    communities affected by disasters and emergencies.
+                </p>
+
+            </div>
+
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <form asp-action="Index" method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-4">
+                        </div>
+
+
+                        <!-- Full Name -->
+
+                        <div class="mb-4">
+
+                            <label asp-for="Name"
+                                   class="form-label fw-semibold">
+                                Full Name
+                            </label>
+
+                            <input asp-for="Name"
+                                   class="form-control form-control-lg"
+                                   placeholder="Enter your full name" />
+
+                            <span asp-validation-for="Name"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <!-- Email -->
+
+                        <div class="mb-4">
+
+                            <label asp-for="Email"
+                                   class="form-label fw-semibold">
+                                Email Address
+                            </label>
+
+                            <input asp-for="Email"
+                                   type="email"
+                                   class="form-control form-control-lg"
+                                   placeholder="Enter your email address" />
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <!-- Skills -->
+
+                        <div class="mb-4">
+
+                            <label asp-for="Skills"
+                                   class="form-label fw-semibold">
+                                Skills
+                            </label>
+
+                            <textarea asp-for="Skills"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="e.g. First aid, driving, medical assistance, logistics, IT, cooking..."></textarea>
+
+                            <span asp-validation-for="Skills"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <!-- Availability -->
+
+                        <div class="mb-4">
+
+                            <label asp-for="Availability"
+                                   class="form-label fw-semibold">
+                                Availability
+                            </label>
+
+                            <textarea asp-for="Availability"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Describe when you are available to assist..."></textarea>
+
+                            <span asp-validation-for="Availability"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <div class="d-grid mt-4">
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-lg">
+                                Register as a Volunteer
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+@section Scripts {
+
+<partial name="_ValidationScriptsPartial" />
+
+}

@@ -1,0 +1,134 @@
+@model List<GiftOfTheGivers.Models.Volunteer>
+
+@{
+ViewData["Title"] = "Employee Dashboard";
+}
+
+<section class="py-5">
+
+<div class="container">
+
+    <div class="mb-5">
+
+        <span class="section-label">
+            EMPLOYEE PORTAL
+        </span>
+
+        <h1 class="fw-bold mt-2">
+            Employee Dashboard
+        </h1>
+
+        <p class="text-muted">
+            Manage volunteer registrations and coordinate
+            humanitarian relief operations.
+        </p>
+
+    </div>
+
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+                    <h3 class="fw-bold mb-1">
+                        Volunteer Sign-ups
+                    </h3>
+
+                    <p class="text-muted mb-0">
+                        People who have registered their interest
+                        in supporting relief operations.
+                    </p>
+                </div>
+
+                <span class="badge bg-danger fs-6">
+                    @Model.Count Volunteers
+                </span>
+
+            </div>
+
+
+            @if (Model.Count == 0)
+            {
+                <div class="text-center py-5">
+
+                    <h5>
+                        No volunteer registrations yet.
+                    </h5>
+
+                    <p class="text-muted">
+                        Volunteer registrations will appear here
+                        when people submit the volunteer form.
+                    </p>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>Name</th>
+
+                                <th>Email</th>
+
+                                <th>Skills</th>
+
+                                <th>Availability</th>
+
+                                <th>Registration Date</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var volunteer in Model)
+                            {
+                                <tr>
+
+                                    <td class="fw-semibold">
+                                        @volunteer.Name
+                                    </td>
+
+                                    <td>
+                                        @volunteer.Email
+                                    </td>
+
+                                    <td>
+                                        @volunteer.Skills
+                                    </td>
+
+                                    <td>
+                                        @volunteer.Availability
+                                    </td>
+
+                                    <td>
+                                        @volunteer.RegistrationDate.ToString("dd MMM yyyy")
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
