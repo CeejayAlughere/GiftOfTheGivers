@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GiftOfTheGivers")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+076444a0e800bf16b806c58e9aaa6bccd03be9ba")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9e1d60ee8a850c4f96e7e6ed8e9f60d6310f0007")]
 [assembly: System.Reflection.AssemblyProductAttribute("GiftOfTheGivers")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GiftOfTheGivers")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
