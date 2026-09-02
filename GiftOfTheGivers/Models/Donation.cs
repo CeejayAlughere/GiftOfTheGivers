@@ -35,5 +35,7 @@ namespace GiftOfTheGivers.Models
         [Required]
         [StringLength(4, MinimumLength = 3)]
         public string CVV { get; set; } = string.Empty;
+
+        public string? DonorUserId { get; set; }
     }
 }

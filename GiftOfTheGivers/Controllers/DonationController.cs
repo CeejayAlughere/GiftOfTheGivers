@@ -3,9 +3,12 @@ using GiftOfTheGivers.Models;
 using GiftOfTheGivers.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
 namespace GiftOfTheGivers.Controllers
 {
+    [Authorize(Roles = "Donor")]
     public class DonationController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -36,6 +39,14 @@ namespace GiftOfTheGivers.Controllers
                 return View(donation);
             }
 
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized();
+            }
+
+            donation.DonorUserId = userId;
             donation.DonationDate = DateTime.UtcNow;
 
             _context.Donations.Add(donation);
@@ -49,8 +60,15 @@ namespace GiftOfTheGivers.Controllers
         [HttpGet]
         public async Task<IActionResult> Success(int id)
         {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized();
+            }
+
             var donation = await _context.Donations
-                .FirstOrDefaultAsync(d => d.Id == id);
+                .FirstOrDefaultAsync(d => d.Id == id && d.DonorUserId == userId);
 
             if (donation == null)
             {
@@ -64,7 +82,15 @@ namespace GiftOfTheGivers.Controllers
         [HttpGet]
         public async Task<IActionResult> History()
         {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized();
+            }
+
             var donations = await _context.Donations
+                .Where(d => d.DonorUserId == userId)
                 .OrderByDescending(d => d.DonationDate)
                 .ToListAsync();
 
@@ -75,8 +101,15 @@ namespace GiftOfTheGivers.Controllers
         [HttpGet]
         public async Task<IActionResult> TaxCertificate(int id)
         {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized();
+            }
+
             var donation = await _context.Donations
-                .FirstOrDefaultAsync(d => d.Id == id);
+                .FirstOrDefaultAsync(d => d.Id == id && d.DonorUserId == userId);
 
             if (donation == null)
             {

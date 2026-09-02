@@ -1,5 +1,6 @@
 @{
-    ViewData["Title"] = "Contact Us";
+    ViewData["Title"] = "Contact";
+    bool isDonor = User.Identity?.IsAuthenticated == true && User.IsInRole("Donor");
 }
 
 <!-- Contact Hero Section -->
@@ -323,11 +324,22 @@
 
             <div class="mt-4">
 
-                <a asp-controller="Donor"
-                   asp-action="Register"
-                   class="btn btn-danger btn-lg me-2">
-                    Donate Now
-                </a>
+                @if (isDonor)
+                {
+                    <a asp-controller="Donor"
+                       asp-action="Dashboard"
+                       class="btn btn-danger btn-lg me-2">
+                        My Dashboard
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Donor"
+                       asp-action="Register"
+                       class="btn btn-danger btn-lg me-2">
+                        Donate Now
+                    </a>
+                }
 
                 <a asp-controller="Volunteer"
                    asp-action="Index"

@@ -1,5 +1,6 @@
 ﻿@{
-ViewData["Title"] = "Home";
+    ViewData["Title"] = "Home";
+    bool isDonor = User.Identity?.IsAuthenticated == true && User.IsInRole("Donor");
 }
 
 <!-- Hero Section -->
@@ -29,11 +30,22 @@ ViewData["Title"] = "Home";
 
             <div class="mt-4">
 
-                <a asp-controller="Donor"
-                   asp-action="Register"
-                   class="btn btn-danger btn-lg me-2">
-                    Donate Now
-                </a>
+                @if (isDonor)
+                {
+                    <a asp-controller="Donor"
+                       asp-action="Dashboard"
+                       class="btn btn-danger btn-lg me-2">
+                        My Dashboard
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Donor"
+                       asp-action="Register"
+                       class="btn btn-danger btn-lg me-2">
+                        Donate Now
+                    </a>
+                }
 
                 <a asp-controller="Volunteer"
                    asp-action="Index"
@@ -171,11 +183,22 @@ ViewData["Title"] = "Home";
                     recurring donations.
                 </p>
 
-                <a asp-controller="Donor"
-                   asp-action="Register"
-                   class="btn btn-danger mt-2">
-                    Donate Now
-                </a>
+                @if (isDonor)
+                {
+                    <a asp-controller="Donor"
+                       asp-action="Dashboard"
+                       class="btn btn-danger btn-lg me-2">
+                        My Dashboard
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Donor"
+                       asp-action="Register"
+                       class="btn btn-danger btn-lg me-2">
+                        Donate Now
+                    </a>
+                }
 
             </div>
 
