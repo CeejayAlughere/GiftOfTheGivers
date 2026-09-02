@@ -1,0 +1,451 @@
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<!-- About Hero Section -->
+<section class="hero-section">
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+
+                <span class="hero-badge">
+                    ABOUT GIFT OF THE GIVERS
+                </span>
+
+                <h1 class="display-3 fw-bold mt-3">
+                    Helping Communities
+                    <span>When They Need It Most</span>
+                </h1>
+
+                <p class="lead mt-4">
+                    Gift of the Givers Foundation is a humanitarian
+                    organisation focused on providing assistance to
+                    communities affected by disasters, emergencies
+                    and humanitarian crises.
+                </p>
+
+                <div class="mt-4">
+
+                    <a asp-controller="Donor"
+                       asp-action="Register"
+                       class="btn btn-danger btn-lg me-2">
+                        Support Our Work
+                    </a>
+
+                    <a asp-controller="Volunteer"
+                       asp-action="Index"
+                       class="btn btn-outline-dark btn-lg">
+                        Become a Volunteer
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-5 mt-5 mt-lg-0">
+
+                <div class="relief-card">
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+                        To provide effective and efficient humanitarian
+                        assistance to people affected by disasters,
+                        emergencies and crises.
+                    </p>
+
+                    <div class="mission-stat">
+
+                        <strong>24/7</strong>
+
+                        <span>
+                            Emergency Response
+                        </span>
+
+                    </div>
+
+                    <div class="mission-stat">
+
+                        <strong>Community</strong>
+
+                        <span>
+                            Supporting People in Need
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Who We Are Section -->
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <span class="section-label">
+                    WHO WE ARE
+                </span>
+
+                <h2 class="fw-bold mt-2">
+                    About Gift of the Givers
+                </h2>
+
+                <p class="text-muted mt-3">
+                    Gift of the Givers Foundation provides humanitarian
+                    assistance to people and communities affected by
+                    disasters and emergencies.
+                </p>
+
+                <p class="text-muted">
+                    Humanitarian relief can require large amounts of
+                    coordination between donors, volunteers and
+                    organisations. Our platform is designed to support
+                    this process by providing a central system for
+                    managing donations, volunteers and relief activities.
+                </p>
+
+                <p class="text-muted">
+                    The goal of this prototype is to demonstrate how
+                    technology can be used to improve the management
+                    of humanitarian relief operations and make it easier
+                    for people to contribute to relief efforts.
+                </p>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="card shadow-sm border-0 h-100">
+
+                    <div class="card-body p-4 p-md-5">
+
+                        <h3 class="fw-bold mb-4">
+                            Our Purpose
+                        </h3>
+
+                        <div class="mb-4">
+
+                            <h5 class="fw-bold">
+                                Humanitarian Assistance
+                            </h5>
+
+                            <p class="text-muted mb-0">
+                                Supporting communities affected by
+                                disasters, emergencies and crises.
+                            </p>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <h5 class="fw-bold">
+                                Community Support
+                            </h5>
+
+                            <p class="text-muted mb-0">
+                                Connecting people who want to contribute
+                                their time, resources and financial support.
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            <h5 class="fw-bold">
+                                Coordinated Relief
+                            </h5>
+
+                            <p class="text-muted mb-0">
+                                Helping organise volunteers, donations
+                                and relief activities through one platform.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- How The Platform Works -->
+<section class="updates-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-label">
+                HOW IT WORKS
+            </span>
+
+            <h2 class="fw-bold mt-2">
+                Supporting Relief Through Technology
+            </h2>
+
+            <p class="text-muted">
+                The Gift of the Givers platform provides different
+                ways for users to contribute to humanitarian relief.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Donors -->
+            <div class="col-md-4">
+
+                <div class="feature-card h-100">
+
+                    <div class="feature-icon">
+                        R
+                    </div>
+
+                    <h4>
+                        Donors
+                    </h4>
+
+                    <p>
+                        Donors can create an account, securely log in
+                        to their donor dashboard, make donations and
+                        view their donation history.
+                    </p>
+
+                    <a asp-controller="Donor"
+                       asp-action="Register"
+                       class="btn btn-danger mt-2">
+                        Become a Donor
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Volunteers -->
+            <div class="col-md-4">
+
+                <div class="feature-card h-100">
+
+                    <div class="feature-icon">
+                        ♥
+                    </div>
+
+                    <h4>
+                        Volunteers
+                    </h4>
+
+                    <p>
+                        Volunteers can register their information,
+                        skills and availability so that they can
+                        participate in humanitarian relief activities.
+                    </p>
+
+                    <a asp-controller="Volunteer"
+                       asp-action="Index"
+                       class="btn btn-outline-danger mt-2">
+                        Become a Volunteer
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Employees -->
+            <div class="col-md-4">
+
+                <div class="feature-card h-100">
+
+                    <div class="feature-icon">
+                        +
+                    </div>
+
+                    <h4>
+                        Employees
+                    </h4>
+
+                    <p>
+                        Employees can use the administrative features
+                        of the platform to help manage humanitarian
+                        activities, volunteers and relief operations.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Platform Features -->
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-label">
+                OUR PLATFORM
+            </span>
+
+            <h2 class="fw-bold mt-2">
+                Key Features
+            </h2>
+
+            <p class="text-muted">
+                The prototype provides functionality for managing
+                different aspects of humanitarian relief.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="feature-card h-100">
+
+                    <h5 class="fw-bold">
+                        Donor Accounts
+                    </h5>
+
+                    <p class="text-muted">
+                        Donors can register and access their own
+                        donor dashboard.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="feature-card h-100">
+
+                    <h5 class="fw-bold">
+                        Donations
+                    </h5>
+
+                    <p class="text-muted">
+                        Users can submit donation information and
+                        receive confirmation of their contribution.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="feature-card h-100">
+
+                    <h5 class="fw-bold">
+                        Donation History
+                    </h5>
+
+                    <p class="text-muted">
+                        Donors can view their previous contributions
+                        through their dashboard.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="feature-card h-100">
+
+                    <h5 class="fw-bold">
+                        Volunteer Registration
+                    </h5>
+
+                    <p class="text-muted">
+                        Volunteers can register their skills and
+                        availability to support relief operations.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Call To Action -->
+<section class="updates-section py-5">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="section-label">
+                GET INVOLVED
+            </span>
+
+            <h2 class="fw-bold mt-2">
+                Make a Difference
+            </h2>
+
+            <p class="text-muted mx-auto" style="max-width: 700px;">
+                Whether you want to contribute financially or
+                volunteer your time and skills, your support can
+                help humanitarian relief efforts reach communities
+                that need assistance.
+            </p>
+
+            <div class="mt-4">
+
+                <a asp-controller="Donor"
+                   asp-action="Register"
+                   class="btn btn-danger btn-lg me-2">
+                    Donate Now
+                </a>
+
+                <a asp-controller="Volunteer"
+                   asp-action="Index"
+                   class="btn btn-outline-dark btn-lg">
+                    Become a Volunteer
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

@@ -1,0 +1,344 @@
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<!-- Contact Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+
+                <span class="hero-badge">
+                    GET IN TOUCH
+                </span>
+
+                <h1 class="display-3 fw-bold mt-3">
+                    Contact
+                    <span>Gift of the Givers</span>
+                </h1>
+
+                <p class="lead mt-4">
+                    Have a question about our humanitarian work,
+                    donations or volunteering? Get in touch with us
+                    using the information or contact form below.
+                </p>
+
+            </div>
+
+            <div class="col-lg-5 mt-5 mt-lg-0">
+
+                <div class="relief-card">
+
+                    <h3>We're Here to Help</h3>
+
+                    <p>
+                        Our platform connects donors, volunteers and
+                        humanitarian relief operations to help support
+                        communities in need.
+                    </p>
+
+                    <div class="mission-stat">
+                        <strong>24/7</strong>
+                        <span>Emergency Response</span>
+                    </div>
+
+                    <div class="mission-stat">
+                        <strong>South Africa</strong>
+                        <span>Our Community</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Contact Information -->
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-label">
+                CONTACT INFORMATION
+            </span>
+
+            <h2 class="fw-bold mt-2">
+                How You Can Reach Us
+            </h2>
+
+            <p class="text-muted">
+                Contact us for enquiries, support or information
+                about our humanitarian activities.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Address -->
+            <div class="col-md-4">
+
+                <div class="feature-card h-100">
+
+                    <div class="feature-icon">
+                        +
+                    </div>
+
+                    <h4>
+                        Address
+                    </h4>
+
+                    <p class="text-muted">
+                        Gift of the Givers Foundation
+                        <br />
+                        South Africa
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Email -->
+            <div class="col-md-4">
+
+                <div class="feature-card h-100">
+
+                    <div class="feature-icon">
+                        @@
+                    </div>
+
+                    <h4>
+                        Email
+                    </h4>
+
+                    <p class="text-muted">
+                        For general enquiries and support,
+                        please contact our team.
+                    </p>
+
+                    <a href="mailto:info@giftofthegivers.org"
+                       class="btn btn-outline-danger mt-2">
+                        Send an Email
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Phone -->
+            <div class="col-md-4">
+
+                <div class="feature-card h-100">
+
+                    <div class="feature-icon">
+                        #
+                    </div>
+
+                    <h4>
+                        Phone
+                    </h4>
+
+                    <p class="text-muted">
+                        Contact our team for general enquiries
+                        and assistance.
+                    </p>
+
+                    <a href="tel:+270110000000"
+                       class="btn btn-outline-danger mt-2">
+                        Call Us
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Contact Form -->
+<section class="updates-section py-5">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <div class="text-center mb-5">
+
+                    <span class="section-label">
+                        SEND US A MESSAGE
+                    </span>
+
+                    <h2 class="fw-bold mt-2">
+                        Contact Us
+                    </h2>
+
+                    <p class="text-muted">
+                        Complete the form below and provide details
+                        about your enquiry.
+                    </p>
+
+                </div>
+
+                <div class="card shadow-sm border-0">
+
+                    <div class="card-body p-4 p-md-5">
+
+                        <form asp-controller="Home"
+                              asp-action="Contact"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <!-- Name -->
+                            <div class="mb-4">
+
+                                <label for="Name"
+                                       class="form-label fw-semibold">
+                                    Full Name
+                                </label>
+
+                                <input type="text"
+                                       id="Name"
+                                       name="Name"
+                                       class="form-control form-control-lg"
+                                       placeholder="Enter your full name"
+                                       required />
+
+                            </div>
+
+
+                            <!-- Email -->
+                            <div class="mb-4">
+
+                                <label for="Email"
+                                       class="form-label fw-semibold">
+                                    Email Address
+                                </label>
+
+                                <input type="email"
+                                       id="Email"
+                                       name="Email"
+                                       class="form-control form-control-lg"
+                                       placeholder="Enter your email address"
+                                       required />
+
+                            </div>
+
+
+                            <!-- Subject -->
+                            <div class="mb-4">
+
+                                <label for="Subject"
+                                       class="form-label fw-semibold">
+                                    Subject
+                                </label>
+
+                                <input type="text"
+                                       id="Subject"
+                                       name="Subject"
+                                       class="form-control form-control-lg"
+                                       placeholder="What is your enquiry about?"
+                                       required />
+
+                            </div>
+
+
+                            <!-- Message -->
+                            <div class="mb-4">
+
+                                <label for="Message"
+                                       class="form-label fw-semibold">
+                                    Message
+                                </label>
+
+                                <textarea id="Message"
+                                          name="Message"
+                                          class="form-control"
+                                          rows="6"
+                                          placeholder="Enter your message"
+                                          required></textarea>
+
+                            </div>
+
+
+                            <!-- Submit -->
+                            <div class="d-grid">
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-lg">
+                                    Send Message
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Get Involved -->
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="section-label">
+                GET INVOLVED
+            </span>
+
+            <h2 class="fw-bold mt-2">
+                Want to Make a Difference?
+            </h2>
+
+            <p class="text-muted mx-auto"
+               style="max-width: 700px;">
+                You can support humanitarian relief efforts by
+                making a donation or volunteering your time and skills.
+            </p>
+
+            <div class="mt-4">
+
+                <a asp-controller="Donor"
+                   asp-action="Register"
+                   class="btn btn-danger btn-lg me-2">
+                    Donate Now
+                </a>
+
+                <a asp-controller="Volunteer"
+                   asp-action="Index"
+                   class="btn btn-outline-dark btn-lg">
+                    Become a Volunteer
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
