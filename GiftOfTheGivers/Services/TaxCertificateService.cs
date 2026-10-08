@@ -39,7 +39,7 @@ QuestPDF.Settings.License = LicenseType.Community;
                         column.Spacing(15);
 
                         column.Item()
-                            .Text("Thank you for supporting humanitarian relief efforts.")
+                            .Text("Thank you for supporting humanitarian our relief efforts.")
                             .FontSize(12);
 
                         column.Item()
