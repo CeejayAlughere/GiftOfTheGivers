@@ -1,0 +1,269 @@
+
+@model List<GiftOfTheGivers.Models.OrganisationUpdate>
+
+@{
+    ViewData["Title"] = "Manage News & Updates";
+}
+
+<section class="py-5">
+    <div class="container">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-5 gap-3">
+
+            <div>
+                <span class="section-label">EMPLOYEE PORTAL</span>
+
+                <h1 class="fw-bold mt-2">
+                    News & Updates
+                </h1>
+
+                <p class="text-muted mb-0">
+                    Create, manage and publish organisational news and announcements.
+                </p>
+            </div>
+
+            <a asp-controller="EmployeeUpdates"
+               asp-action="Create"
+               class="btn btn-danger px-4 py-2">
+                <i class="bi bi-plus-circle me-2"></i>
+                Create New Article
+            </a>
+
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["SuccessMessage"]
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close">
+                </button>
+            </div>
+        }
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <p class="text-muted mb-1">Total Articles</p>
+                        <h2 class="fw-bold mb-0">@Model.Count</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <p class="text-muted mb-1">Published</p>
+                        <h2 class="fw-bold text-success mb-0">
+                            @Model.Count(u => u.IsPublished)
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <p class="text-muted mb-1">Drafts</p>
+                        <h2 class="fw-bold text-warning mb-0">
+                            @Model.Count(u => !u.IsPublished)
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-4">
+
+                <div class="mb-4">
+                    <h3 class="fw-bold mb-1">All Articles</h3>
+
+                    <p class="text-muted mb-0">
+                        Manage your organisation's news and updates.
+                    </p>
+                </div>
+
+                @if (!Model.Any())
+                {
+                    <div class="text-center py-5">
+
+                        <i class="bi bi-newspaper display-3 text-muted"></i>
+
+                        <h5 class="mt-3">
+                            No news articles yet.
+                        </h5>
+
+                        <p class="text-muted">
+                            Create your first article to share organisational news.
+                        </p>
+
+                        <a asp-action="Create"
+                           class="btn btn-danger mt-2">
+                            Create First Article
+                        </a>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Article</th>
+                                    <th>Category</th>
+                                    <th>Author</th>
+                                    <th>Date Created</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @foreach (var update in Model)
+                                {
+                                    <tr>
+
+                                        <td style="min-width: 220px;">
+
+                                            <div class="d-flex align-items-center gap-3">
+
+                                                @if (!string.IsNullOrEmpty(update.ImagePath))
+                                                {
+                                                    <img src="@update.ImagePath"
+                                                         alt="Article image"
+                                                         style="width:65px;height:55px;object-fit:cover;"
+                                                         class="rounded" />
+                                                }
+                                                else
+                                                {
+                                                    <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                                                         style="width:65px;height:55px;">
+                                                        <i class="bi bi-newspaper fs-3 text-muted"></i>
+                                                    </div>
+                                                }
+
+                                                <div>
+                                                    <div class="fw-semibold">
+                                                        @update.Title
+                                                    </div>
+
+                                                    <small class="text-muted">
+                                                        Article #@update.Id
+                                                    </small>
+                                                </div>
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+                                            <span class="badge bg-light text-dark">
+                                                @update.Category
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            @(update.Author?.UserName ?? "Unknown")
+                                        </td>
+
+                                        <td>
+                                            @update.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")
+                                        </td>
+
+                                        <td>
+                                            @if (update.IsPublished)
+                                            {
+                                                <span class="badge bg-success">
+                                                    Published
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning text-dark">
+                                                    Draft
+                                                </span>
+                                            }
+                                        </td>
+
+                                        <td style="min-width: 230px;">
+
+                                            <div class="d-flex flex-wrap gap-2">
+
+                                                <a asp-action="Edit"
+                                                   asp-route-id="@update.Id"
+                                                   class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-pencil-square"></i>
+                                                    Edit
+                                                </a>
+
+                                                <form asp-action="TogglePublish"
+                                                      asp-route-id="@update.Id"
+                                                      method="post">
+
+                                                    @Html.AntiForgeryToken()
+
+                                                    @if (update.IsPublished)
+                                                    {
+                                                        <button type="submit"
+                                                                class="btn btn-sm btn-outline-warning">
+                                                            Unpublish
+                                                        </button>
+                                                    }
+                                                    else
+                                                    {
+                                                        <button type="submit"
+                                                                class="btn btn-sm btn-outline-success">
+                                                            Publish
+                                                        </button>
+                                                    }
+
+                                                </form>
+
+                                                <a asp-action="Delete"
+                                                   asp-route-id="@update.Id"
+                                                   class="btn btn-sm btn-outline-danger">
+                                                    <i class="bi bi-trash"></i>
+                                                    Delete
+                                                </a>
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+        <div class="mt-4">
+            <a asp-controller="Employee"
+               asp-action="Index"
+               class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-2"></i>
+                Back to Employee Dashboard
+            </a>
+        </div>
+
+    </div>
+</section>
