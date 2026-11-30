@@ -1,4 +1,6 @@
-﻿@{
+﻿@model GiftOfTheGivers.ViewModels.HomeViewModel
+
+@{
     ViewData["Title"] = "Home";
     bool isDonor = User.Identity?.IsAuthenticated == true && User.IsInRole("Donor");
 }
@@ -210,45 +212,129 @@
 
 </section>
 
+
 <!-- Latest Updates -->
 
 <section class="updates-section py-5">
 
+    <div class="container">
 
-<div class="container">
-
-    <div class="row align-items-center">
-
-        <div class="col-md-8">
+        <div class="text-center mb-5">
 
             <span class="section-label">
-                RELIEF OPERATIONS
+                LATEST NEWS
             </span>
 
             <h2 class="fw-bold mt-2">
-                Making a Difference Together
+                News & Updates
             </h2>
 
             <p class="text-muted">
-                Our future platform will provide employees with tools
-                to publish updates about ongoing relief projects and
-                help coordinate volunteers and resources.
+                Discover the latest news, relief operations,
+                announcements and community initiatives from
+                Gift of the Givers Foundation.
             </p>
 
         </div>
 
-        <div class="col-md-4 text-md-end">
+        @if (Model.LatestUpdates.Any())
+        {
+            <div class="row g-4">
 
-            <a asp-controller="Donor"
-               asp-action="Register"
-               class="btn btn-danger">
-                Support Our Work
+                @foreach (var update in Model.LatestUpdates)
+                {
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="card h-100 border-0 shadow-sm">
+
+                            @if (!string.IsNullOrWhiteSpace(update.ImagePath))
+                            {
+                                <img src="@update.ImagePath"
+                                     class="card-img-top"
+                                     alt="@update.Title"
+                                     style="height: 220px; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <div class="bg-light d-flex align-items-center justify-content-center"
+                                     style="height: 220px;">
+                                    <i class="bi bi-newspaper display-1 text-secondary"></i>
+                                </div>
+                            }
+
+                            <div class="card-body d-flex flex-column">
+
+                                <span class="badge bg-danger align-self-start mb-3">
+                                    @update.Category
+                                </span>
+
+                                <h5 class="fw-bold">
+                                    @update.Title
+                                </h5>
+
+                                <p class="text-muted small">
+                                    <i class="bi bi-calendar3 me-1"></i>
+                                    @((update.PublishedAt ?? update.CreatedAt)
+                                        .ToLocalTime()
+                                        .ToString("dd MMMM yyyy"))
+                                </p>
+
+                                <p class="text-muted">
+                                    @(update.Content.Length > 120
+                                        ? update.Content.Substring(0, 120) + "..."
+                                        : update.Content)
+                                </p>
+
+                                <div class="mt-auto">
+
+                                    <a asp-controller="Updates"
+                                       asp-action="Details"
+                                       asp-route-id="@update.Id"
+                                       class="btn btn-outline-danger">
+                                        Read More
+                                        <i class="bi bi-arrow-right ms-1"></i>
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-4">
+
+                <i class="bi bi-newspaper display-3 text-muted"></i>
+
+                <h4 class="fw-bold mt-3">
+                    No News Available Yet
+                </h4>
+
+                <p class="text-muted">
+                    Our latest organisational updates will appear here.
+                    Please check back soon.
+                </p>
+
+            </div>
+        }
+
+        <div class="text-center mt-5">
+
+            <a asp-controller="Updates"
+               asp-action="Index"
+               class="btn btn-danger px-4 py-2">
+                View All News & Updates
+                <i class="bi bi-arrow-right ms-2"></i>
             </a>
 
         </div>
 
     </div>
-
-</div>
 
 </section>

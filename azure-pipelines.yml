@@ -1,0 +1,50 @@
+trigger:
+  - master
+
+pool:
+  name: 'Default'
+
+variables:
+  buildConfiguration: 'Release'
+
+steps:
+  - task: UseDotNet@2
+    displayName: 'Install .NET 10 SDK'
+    inputs:
+      packageType: 'sdk'
+      version: '10.x'
+
+  - task: DotNetCoreCLI@2
+    displayName: 'Restore dependencies'
+    inputs:
+      command: 'restore'
+      projects: 'GiftOfTheGivers.slnx'
+
+  - task: DotNetCoreCLI@2
+    displayName: 'Build Visual Studio solution'
+    inputs:
+      command: 'build'
+      projects: 'GiftOfTheGivers.slnx'
+      arguments: '--configuration $(buildConfiguration) --no-restore'
+
+  - task: DotNetCoreCLI@2
+    displayName: 'Run automated tests'
+    inputs:
+      command: 'test'
+      projects: 'GiftOfTheGivers.Tests/GiftOfTheGivers.Tests.csproj'
+      arguments: '--configuration $(buildConfiguration) --no-build'
+      publishTestResults: true
+
+  - task: DotNetCoreCLI@2
+    displayName: 'Publish web app'
+    inputs:
+      command: 'publish'
+      publishWebProjects: true
+      arguments: '--configuration $(buildConfiguration) --runtime win-x64 --self-contained true --output $(Build.ArtifactStagingDirectory)/WebApp'
+
+  - task: AzureWebApp@1
+    displayName: 'Deploy Web App to Azure App Service'
+    inputs:
+      azureSubscription: 'Azure-Web-Conn'
+      appName: 'GiftOfTheGivers-WebApp-Appr'
+      package: '$(Build.ArtifactStagingDirectory)/WebApp/**/*.zip'

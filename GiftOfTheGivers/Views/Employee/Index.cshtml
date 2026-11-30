@@ -1,134 +1,152 @@
 @model List<GiftOfTheGivers.Models.Volunteer>
 
 @{
-ViewData["Title"] = "Employee Dashboard";
+    ViewData["Title"] = "Employee Dashboard";
 }
 
 <section class="py-5">
 
-<div class="container">
+    <div class="container">
 
-    <div class="mb-5">
+        <div class="mb-5">
 
-        <span class="section-label">
-            EMPLOYEE PORTAL
-        </span>
+            <span class="section-label">
+                EMPLOYEE PORTAL
+            </span>
 
-        <h1 class="fw-bold mt-2">
-            Employee Dashboard
-        </h1>
+            <h1 class="fw-bold mt-2">
+                Employee Dashboard
+            </h1>
 
-        <p class="text-muted">
-            Manage volunteer registrations and coordinate
-            humanitarian relief operations.
-        </p>
+            <p class="text-muted">
+                Manage volunteer registrations and coordinate
+                humanitarian relief operations.
+            </p>
 
-    </div>
-
-
-    <div class="card shadow-sm border-0">
-
-        <div class="card-body p-4">
-
-            <div class="d-flex justify-content-between align-items-center mb-4">
-
-                <div>
-                    <h3 class="fw-bold mb-1">
-                        Volunteer Sign-ups
-                    </h3>
-
-                    <p class="text-muted mb-0">
-                        People who have registered their interest
-                        in supporting relief operations.
-                    </p>
-                </div>
-
-                <span class="badge bg-danger fs-6">
-                    @Model.Count Volunteers
-                </span>
-
-            </div>
+        </div>
 
 
-            @if (Model.Count == 0)
-            {
-                <div class="text-center py-5">
+        <div class="card shadow-sm border-0">
 
-                    <h5>
-                        No volunteer registrations yet.
-                    </h5>
+            <div class="card-body p-4">
 
-                    <p class="text-muted">
-                        Volunteer registrations will appear here
-                        when people submit the volunteer form.
-                    </p>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <div>
+                        <h3 class="fw-bold mb-1">
+                            Volunteer Sign-ups
+                        </h3>
+
+                        <p class="text-muted mb-0">
+                            People who have registered their interest
+                            in supporting relief operations.
+                        </p>
+                    </div>
+
+                    <span class="badge bg-danger fs-6">
+                        @Model.Count Volunteers
+                    </span>
 
                 </div>
-            }
-            else
-            {
-                <div class="table-responsive">
 
-                    <table class="table table-hover align-middle">
 
-                        <thead class="table-light">
+                @if (Model.Count == 0)
+                {
+                    <div class="text-center py-5">
 
-                            <tr>
+                        <h5>
+                            No volunteer registrations yet.
+                        </h5>
 
-                                <th>Name</th>
+                        <p class="text-muted">
+                            Volunteer registrations will appear here
+                            when people submit the volunteer form.
+                        </p>
 
-                                <th>Email</th>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
 
-                                <th>Skills</th>
+                        <table class="table table-hover align-middle">
 
-                                <th>Availability</th>
+                            <thead class="table-light">
 
-                                <th>Registration Date</th>
-
-                            </tr>
-
-                        </thead>
-
-                        <tbody>
-
-                            @foreach (var volunteer in Model)
-                            {
                                 <tr>
 
-                                    <td class="fw-semibold">
-                                        @volunteer.Name
-                                    </td>
+                                    <th>Name</th>
 
-                                    <td>
-                                        @volunteer.Email
-                                    </td>
+                                    <th>Email</th>
 
-                                    <td>
-                                        @volunteer.Skills
-                                    </td>
+                                    <th>Skills</th>
 
-                                    <td>
-                                        @volunteer.Availability
-                                    </td>
+                                    <th>Availability</th>
 
-                                    <td>
-                                        @volunteer.RegistrationDate.ToString("dd MMM yyyy")
-                                    </td>
+                                    <th>Registration Date</th>
+
+                                    <th>Actions</th>
 
                                 </tr>
-                            }
 
-                        </tbody>
+                            </thead>
 
-                    </table>
+                            <tbody>
 
-                </div>
-            }
+                                @foreach (var volunteer in Model)
+                                {
+                                    <tr>
+
+                                        <td class="fw-semibold">
+                                            @volunteer.Name
+                                        </td>
+
+                                        <td>
+                                            @volunteer.Email
+                                        </td>
+
+                                        <td>
+                                            @volunteer.Skills
+                                        </td>
+
+                                        <td>
+                                            @volunteer.Availability
+                                        </td>
+
+                                        <td>
+                                            @volunteer.RegistrationDate.ToString("dd MMM yyyy")
+                                        </td>
+
+                                        <td>
+                                            <div class="d-flex gap-2">
+                                                <a asp-controller="Employee" asp-action="Edit" asp-route-id="@volunteer.Id"
+                                                   class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-pencil-square"></i>
+                                                    Edit
+                                                </a>
+
+                                                <a asp-controller="Employee" asp-action="Delete" asp-route-id="@volunteer.Id"
+                                                   class="btn btn-sm btn-outline-danger">
+                                                    <i class="bi bi-trash"></i>
+                                                    Delete
+                                                </a>
+                                            </div>
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                }
+
+            </div>
 
         </div>
 
     </div>
-
-</div>
 
 </section>

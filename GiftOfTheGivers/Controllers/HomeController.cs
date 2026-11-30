@@ -1,14 +1,35 @@
+
 using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
+using GiftOfTheGivers.Data;
 using GiftOfTheGivers.Models;
+using GiftOfTheGivers.ViewModels;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace GiftOfTheGivers.Controllers;
 
 public class HomeController : Controller
 {
-    public IActionResult Index()
+    private readonly ApplicationDbContext _context;
+
+    public HomeController(ApplicationDbContext context)
     {
-        return View();
+        _context = context;
+    }
+
+    public async Task<IActionResult> Index()
+    {
+        var viewModel = new HomeViewModel
+        {
+            LatestUpdates = await _context.OrganisationUpdates
+                .AsNoTracking()
+                .Where(update => update.IsPublished)
+                .OrderByDescending(update => update.PublishedAt ?? update.CreatedAt)
+                .Take(3)
+                .ToListAsync()
+        };
+
+        return View(viewModel);
     }
 
     public IActionResult About()

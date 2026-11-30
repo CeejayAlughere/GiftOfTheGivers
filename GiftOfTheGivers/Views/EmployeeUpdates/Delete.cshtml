@@ -1,0 +1,94 @@
+
+@model GiftOfTheGivers.Models.OrganisationUpdate
+
+@{
+    ViewData["Title"] = "Delete Article";
+}
+
+<section class="py-5">
+    <div class="container">
+
+        <div class="mb-4">
+            <span class="section-label">EMPLOYEE PORTAL</span>
+            <h1 class="fw-bold mt-2">Delete Article</h1>
+            <p class="text-muted">
+                Review the article before permanently deleting it.
+            </p>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+
+                <div class="alert alert-warning" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <strong>Warning:</strong>
+                    This action cannot be undone. The article and its uploaded image will be permanently deleted.
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+                {
+                    <div class="mb-4">
+                        <img src="@Model.ImagePath"
+                             alt="Article image"
+                             class="img-fluid rounded"
+                             style="max-height: 300px; object-fit: cover;" />
+                    </div>
+                }
+
+                <h2 class="fw-bold">@Model.Title</h2>
+
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span class="badge bg-secondary">@Model.Category</span>
+
+                    @if (Model.IsPublished)
+                    {
+                        <span class="badge bg-success">Published</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Draft</span>
+                    }
+                </div>
+
+                <p class="text-muted">
+                    <strong>Author:</strong>
+                    @(Model.Author?.UserName ?? "Unknown")
+                </p>
+
+                <p class="text-muted">
+                    <strong>Created:</strong>
+                    @Model.CreatedAt.ToLocalTime().ToString("dd MMMM yyyy, HH:mm")
+                </p>
+
+                <hr />
+
+                <p style="white-space: pre-wrap;">@Model.Content</p>
+
+                <hr />
+
+                <form asp-controller="EmployeeUpdates"
+                      asp-action="Delete"
+                      asp-route-id="@Model.Id"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="submit" class="btn btn-danger px-4">
+                            <i class="bi bi-trash me-2"></i>
+                            Permanently Delete
+                        </button>
+
+                        <a asp-controller="EmployeeUpdates"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary px-4">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</section>
