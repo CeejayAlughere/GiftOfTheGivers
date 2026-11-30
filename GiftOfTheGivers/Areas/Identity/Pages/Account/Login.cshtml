@@ -5,47 +5,35 @@
     ViewData["Title"] = "Log in";
 }
 
-<h1>@ViewData["Title"]</h1>
-<div class="row">
-    <div class="col-md-4">
-        <section>
-            <form id="account" method="post">
-                <h2>Use a local account to log in.</h2>
-                <hr />
-                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-                <div class="form-floating mb-3">
-                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true"
-                           placeholder="name@example.com" />
-                    <label asp-for="Input.Email" class="form-label">Email</label>
-                    <span asp-validation-for="Input.Email" class="text-danger"></span>
-                </div>
-                <div class="form-floating mb-3">
-                    <input asp-for="Input.Password" class="form-control" autocomplete="current-password"
-                           aria-required="true" placeholder="password" />
-                    <label asp-for="Input.Password" class="form-label">Password</label>
-                    <span asp-validation-for="Input.Password" class="text-danger"></span>
-                </div>
-                <div class="checkbox mb-3">
-                    <label asp-for="Input.RememberMe" class="form-label">
-                        <input class="form-check-input" asp-for="Input.RememberMe" />
-                        @Html.DisplayNameFor(m => m.Input.RememberMe)
-                    </label>
-                </div>
-                <div>
-                    <button id="login-submit" type="submit" class="w-100 btn btn-lg btn-primary">Log in</button>
-                </div>
-                <div>
-                    <p>
-                        <a asp-controller="Donor" asp-action="Register">
-                            Register as a donor
-                        </a>
-                    </p>
-                </p>
-            </div>
-        </form>
-    </section>
-</div>
+<div class="container px-3 py-4 py-md-5">
+    <section class="mx-auto" style="max-width: 28rem;" aria-labelledby="login-heading">
+        <h1 id="login-heading" class="h2 fw-semibold mb-4">@ViewData["Title"]</h1>
 
+        <form id="account" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Email" class="form-label fw-semibold">Email address</label>
+                <input asp-for="Input.Email" class="form-control py-2" autocomplete="username"
+                       aria-required="true" aria-describedby="login-email-error" />
+                <span asp-validation-for="Input.Email" id="login-email-error" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Password" class="form-label fw-semibold">Password</label>
+                <input asp-for="Input.Password" class="form-control py-2" autocomplete="current-password"
+                       aria-required="true" aria-describedby="login-password-error" />
+                <span asp-validation-for="Input.Password" id="login-password-error" class="text-danger small"></span>
+            </div>
+
+
+            <button id="login-submit" type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Log in</button>
+        </form>
+
+        <p class="mt-4 mb-0">
+            <a asp-area="" asp-controller="Donor" asp-action="Register">Register as a donor</a>
+        </p>
+    </section>
 </div>
 
 @section Scripts {
