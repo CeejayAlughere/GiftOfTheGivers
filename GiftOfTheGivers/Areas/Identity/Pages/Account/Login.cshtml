@@ -21,8 +21,12 @@
 
             <div class="mb-3">
                 <label asp-for="Input.Password" class="form-label fw-semibold">Password</label>
-                <input asp-for="Input.Password" class="form-control py-2" autocomplete="current-password"
-                       aria-required="true" aria-describedby="login-password-error" />
+                <div class="input-group">
+                    <input asp-for="Input.Password" class="form-control py-2" autocomplete="current-password"
+                           aria-required="true" aria-describedby="login-password-error" />
+                    <button type="button" class="btn btn-outline-secondary" hidden
+                            data-password-toggle="password" aria-controls="@Html.IdFor(m => m.Input.Password)">Show</button>
+                </div>
                 <span asp-validation-for="Input.Password" id="login-password-error" class="text-danger small"></span>
             </div>
 
@@ -38,4 +42,5 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/password-visibility.js" asp-append-version="true"></script>
 }

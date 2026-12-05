@@ -80,9 +80,13 @@
                                        class="form-label fw-semibold">
                                 </label>
 
-                                <input asp-for="Password"
-                                       class="form-control form-control-lg"
-                                       placeholder="Create a password" />
+                                <div class="input-group">
+                                    <input asp-for="Password" autocomplete="new-password"
+                                           class="form-control form-control-lg"
+                                           placeholder="Create a password" />
+                                    <button type="button" class="btn btn-outline-secondary" hidden
+                                            data-password-toggle="password" aria-controls="@Html.IdFor(m => m.Password)">Show</button>
+                                </div>
 
                                 <span asp-validation-for="Password"
                                       class="text-danger">
@@ -96,9 +100,13 @@
                                        class="form-label fw-semibold">
                                 </label>
 
-                                <input asp-for="ConfirmPassword"
-                                       class="form-control form-control-lg"
-                                       placeholder="Confirm your password" />
+                                <div class="input-group">
+                                    <input asp-for="ConfirmPassword" autocomplete="new-password"
+                                           class="form-control form-control-lg"
+                                           placeholder="Confirm your password" />
+                                    <button type="button" class="btn btn-outline-secondary" hidden
+                                            data-password-toggle="confirmation password" aria-controls="@Html.IdFor(m => m.ConfirmPassword)">Show</button>
+                                </div>
 
                                 <span asp-validation-for="ConfirmPassword"
                                       class="text-danger">
@@ -132,5 +140,6 @@
 @section Scripts {
 
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/password-visibility.js" asp-append-version="true"></script>
 
 }
