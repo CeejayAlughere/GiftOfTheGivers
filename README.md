@@ -2,6 +2,20 @@
 
 I built this ASP.NET Core MVC web app as a software development coursework project. Donors can record a sample donation and download a PDF certificate. Employees can manage volunteer sign-ups and choose which organisation updates appear on the public site.
 
+## Screenshots
+
+**Volunteer management**  
+Employees can review each volunteer’s skills and availability, then edit or delete their registration.
+
+![Employee dashboard with five volunteer sign-ups and edit and delete actions](docs/screenshots/employee-volunteer-dashboard.png)
+
+**Publishing an update**  
+The employee dashboard shows the sample announcement as published. The same article appears on the donor’s News & Updates page with its category, publication date and a Read More link.
+
+| Employee news dashboard | News listing for a signed-in donor |
+| --- | --- |
+| [![Employee dashboard showing the published announcement and an Unpublish action](docs/screenshots/employee-news-dashboard.png)](docs/screenshots/employee-news-dashboard.png) | [![News and Updates listing with the published announcement and Read More link](docs/screenshots/news-and-updates.png)](docs/screenshots/news-and-updates.png) |
+
 ## A walkthrough of the app
 
 - **Volunteer registration.** A visitor signs up with their skills and availability. The registration appears on the employee dashboard, where staff can edit or delete it. [Employee dashboard view](GiftOfTheGivers/Views/Employee/Index.cshtml)
